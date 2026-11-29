@@ -25,3 +25,16 @@ Surrogate one-shot task `304abb20-f3f2-44a4-a6b1-c1b67599872a` ("DH orchestrator
 - 3a3be62d-d2fd-47b5-ae2d-6914807fa61c DH js-errors
 - e7ef367e-cb13-4e89-b5e4-91ecd5342ef3 DH logger
 - 64d73f45-e011-4654-9354-ab1d6ddb31e9 DH root tooling
+
+## 2026-11-29 — orchestrator run #2 (scheduled 2026-11-29 02:00 UTC)
+- preconditions: main clean, git pull up to date, docs/dependency-ownership.json + scripts/dependency-hygiene/ present — OK
+- prior 2026-11-22 cohort verified resolved (8/8 outcome records + full report on main) before fanning out
+- cohort created via single create_tasks (asCohort): 8 children in spec-§2 order
+- 32de1df7-c181-4f5b-9a4e-5bafe2d96e53 DH root monitor — 2026-11-29 cohort
+- e8e0963f-5fe8-4c17-aae6-7e30aa7c950e DH config-manager — 2026-11-29 cohort
+- 535a387b-f99d-4bce-a195-6ac263ace053 DH express-client — 2026-11-29 cohort
+- d2991ce5-18c0-423f-a2be-a4a214ac4297 DH form-field — 2026-11-29 cohort
+- ebbfc17e-604b-433c-916f-a0a832247836 DH js-date-utils — 2026-11-29 cohort
+- ec4e0b97-d319-46c8-b063-4b4b4c098249 DH js-errors — 2026-11-29 cohort
+- 518edd3a-06fd-4c3e-860b-5f035218feb6 DH logger — 2026-11-29 cohort
+- 837a3e68-fd11-4d5f-8521-5413ec3dd68e DH root tooling — 2026-11-29 cohort
