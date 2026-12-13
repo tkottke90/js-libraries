@@ -53,3 +53,18 @@ Surrogate one-shot task `304abb20-f3f2-44a4-a6b1-c1b67599872a` ("DH orchestrator
 - b0cc2d93-c65b-499f-86a3-5054a5a784f3 DH js-errors — 2026-12-06 cohort
 - 3773db40-47c1-41c1-83f1-86f9b13fb50d DH logger — 2026-12-06 cohort
 - 27a902e7-24b7-4cb1-8d36-1c3e8e47afc6 DH root tooling — 2026-12-06 cohort
+
+## 2026-12-13 — orchestrator run #4 (scheduled 2026-12-13 02:00 UTC)
+- preconditions: main clean, git pull up to date, docs/dependency-ownership.json + scripts/dependency-hygiene/ present — OK
+- prior 2026-12-06 cohort verified resolved (8/8 timestamp-prefixed outcome records + all eight worker sections in docs/reports/dependency-hygiene/2026-12-06.md; form-field baseline still red) before fanning out
+- npm-audit bulk-advisories 404 re-probed directly with curl: still 404 (fourth consecutive week) — tooling-failure carry-forward re-attached to all eight children (drift-only coverage via npm outdated)
+- PR #11 (root-tooling, chore/hashbrown-root-tooling-2026-11-29, OPEN, last updated 2026-12-03) still open a second cohort — root-tooling child short-circuits to 'skipped' while it stays open; flagged to user for human review/merge
+- cohort created via single create_tasks (asCohort): 8 children in spec-§2 order
+- b91d24d2-0772-49bc-b3b6-fb9e464b9f65 DH root monitor — 2026-12-13 cohort
+- a4d5e4ca-68e8-4c16-85d5-669a4ee1a000 DH config-manager — 2026-12-13 cohort
+- 5cca9fae-2089-4e04-bcfb-34ff9bbe0099 DH express-client — 2026-12-13 cohort
+- 682f0a6d-eb65-4afc-8ab6-21efecf6eef4 DH form-field — 2026-12-13 cohort
+- 23b0f5ff-5aa8-4e80-a9bd-cf6efb532096 DH js-date-utils — 2026-12-13 cohort
+- eee80e2f-269b-4e56-921b-cef005142eac DH js-errors — 2026-12-13 cohort
+- ad942ec4-4aa4-48eb-9568-f516f6f8c323 DH logger — 2026-12-13 cohort
+- e277e6c7-202d-4443-9f72-2835291e8e9d DH root tooling — 2026-12-13 cohort
