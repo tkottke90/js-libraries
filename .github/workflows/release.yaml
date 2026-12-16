@@ -42,10 +42,9 @@ jobs:
 
       # Cache node_modules
       - name: Setup Node.js and install dependencies
-        uses: tkottke90/js-libraries/actions/setup-node-cicd@3510e914a01ba743d09ad56557104fe23829c059
+        uses: tkottke90/ci-actions/actions/setup-npm@27ad8b5feec03b23f38b806bbbc2da10d37a131d # v1.2.0
         with:
-          registry-url: ${{ secrets.PRIVATE_NPM_REGISTRY }}
-          node-auth-token: ${{ secrets.NPM_TOKEN }}
+          npm-token: ${{ secrets.NPM_TOKEN }}
 
       - name: Write package info to summary
         run: |
@@ -109,9 +108,9 @@ jobs:
         run: |
           [ -d "${{needs.extract-package-info.outputs.package-dir}}/dist" ] || { echo "Missing dist folder: ${{needs.extract-package-info.outputs.package-dir}}/dist"; exit 1; }
 
+          # Auth comes from the job-scoped npmrc written by setup-npm
+          # (NPM_CONFIG_USERCONFIG is exported to every later step).
           npm publish -w ${{needs.extract-package-info.outputs.package-dir}} --tag ${{ steps.determine-tag.outputs.npm-tag }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.PRIVATE_NPM_REGISTRY_TOKEN }}
 
       - name: Create Package Tarball
         id: pack
