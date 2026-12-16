@@ -92,6 +92,19 @@ export interface ConfigManager {
    * const host = config.get('server.host', 'localhost'); // string
    */
   get(key: string, defaultValue: string): string;
+  /**
+   * Retrieves a config value as a string when the fallback itself may be
+   * `undefined` (e.g. a value typed `string | undefined`).
+   *
+   * Behaves exactly like the other `get` overloads. Because the fallback may be
+   * missing, the result stays `string | undefined`. Pass a value typed `string`
+   * to get a `string` back.
+   *
+   * @param key - Env var name or lodash dot-path into the config data.
+   * @param defaultValue - Returned when the key is not found in either source; may be `undefined`.
+   * @returns The resolved value, `defaultValue`, or `undefined`.
+   */
+  get(key: string, defaultValue?: string): string | undefined;
 
   /**
    * Retrieves a config value and parses it with `Number()`.
@@ -134,6 +147,19 @@ export interface ConfigManager {
    * const port = config.getNumber('PORT', 3000); // number
    */
   getNumber(key: string, defaultValue: number): number;
+  /**
+   * Retrieves a config value parsed with `Number()` when the fallback itself
+   * may be `undefined` (e.g. a value typed `number | undefined`).
+   *
+   * Behaves exactly like the other `getNumber` overloads. Because the fallback
+   * may be missing, the result stays `number | undefined`. Pass a value typed
+   * `number` to get a `number` back.
+   *
+   * @param key - Env var name or lodash dot-path into the config data.
+   * @param defaultValue - Returned when the key is missing or the value parses to `NaN`; may be `undefined`.
+   * @returns The parsed number, `defaultValue`, or `undefined`.
+   */
+  getNumber(key: string, defaultValue?: number): number | undefined;
 
   /**
    * Retrieves a config value as a boolean.
@@ -177,6 +203,20 @@ export interface ConfigManager {
    * const cacheEnabled = config.getBoolean('cache.enabled', true); // boolean
    */
   getBoolean(key: string, defaultValue: boolean): boolean;
+  /**
+   * Retrieves a config value as a boolean when the fallback itself may be
+   * `undefined` (e.g. a value typed `boolean | undefined`).
+   *
+   * Behaves exactly like the other `getBoolean` overloads, including the strict
+   * `'true'` match. Because the fallback may be missing, the result stays
+   * `boolean | undefined`. Pass a value typed `boolean` to get a `boolean` back.
+   *
+   * @param key - Env var name or lodash dot-path into the config data.
+   * @param defaultValue - Returned only when the key is not found in either source; may be `undefined`.
+   * @returns `true` if the value is exactly `'true'`, `false` for any other
+   *   present value, otherwise `defaultValue` (possibly `undefined`).
+   */
+  getBoolean(key: string, defaultValue?: boolean): boolean | undefined;
 
   /** Returns true if get(key) is non-empty. */
   has(key: string): boolean;
