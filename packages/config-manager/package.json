@@ -1,6 +1,6 @@
 {
   "name": "@tkottke90/config-manager",
-  "version": "1.1.1",
+  "version": "2.0.0",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -17,10 +17,16 @@
       "default": "./dist/index.js"
     }
   },
-  "private": true,
   "scripts": {
     "build": "tsc --build tsconfig.lib.json && esbuild --bundle src/index.ts --outdir=dist --format=esm --platform=node --target=es2022 --packages=external",
     "test": "vitest run",
     "lint": "eslint ."
+  },
+  "dependencies": {
+    "lodash": "^4.17.21",
+    "yaml": "^2.7.1"
+  },
+  "peerDependencies": {
+    "zod": "^4.0.0"
   }
 }
