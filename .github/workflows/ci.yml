@@ -50,10 +50,9 @@ jobs:
       # Cache node_modules
       - name: Setup Node.js and install dependencies
         if: steps.affected.outputs.count != '0'
-        uses: tkottke90/js-libraries/actions/setup-node-cicd@3510e914a01ba743d09ad56557104fe23829c059
+        uses: tkottke90/ci-actions/actions/setup-npm@27ad8b5feec03b23f38b806bbbc2da10d37a131d # v1.2.0
         with:
-          registry-url: ${{ secrets.PRIVATE_NPM_REGISTRY }}
-          node-auth-token: ${{ secrets.NPM_TOKEN }}
+          npm-token: ${{ secrets.NPM_TOKEN }}
 
       - name: Run tests
         if: steps.affected.outputs.count != '0'
