@@ -45,16 +45,138 @@ export interface ConfigManager {
   readonly configPath: string;
 
   /**
-   * Retrieve a value by lodash dot-path key.
-   * Checks process.env[key] first, then _data, then defaultValue.
+   * Retrieves a config value as a string.
+   *
+   * Lookup order (first defined value wins):
+   * 1. `process.env[key]`: the key is used verbatim as the env var name
+   *    (e.g. `'PORT'`). Dot-path keys like `'server.port'` are not translated.
+   * 2. The loaded config data, resolved as a lodash dot-path
+   *    (e.g. `'server.port'`, `'hosts[0].name'`).
+   *
+   * Non-string config values are coerced with `String()`, so numbers and
+   * booleans come back as `'8080'` / `'true'`, arrays as comma-joined strings,
+   * and objects as `'[object Object]'`. Use {@link getSection} for objects.
+   *
+   * An env var set to the empty string counts as defined and is returned as `''`.
+   *
+   * @param key - Env var name or lodash dot-path into the config data.
+   * @returns The resolved value, or `undefined` if the key is not found in either source.
+   *
+   * @example
+   * const host = config.get('server.host'); // string | undefined
    */
-  get(key: string, defaultValue?: string): string | undefined;
+  get(key: string): string | undefined;
+  /**
+   * Retrieves a config value as a string, falling back to `defaultValue` when
+   * the key is not found.
+   *
+   * Lookup order (first defined value wins):
+   * 1. `process.env[key]`: the key is used verbatim as the env var name
+   *    (e.g. `'PORT'`). Dot-path keys like `'server.port'` are not translated.
+   * 2. The loaded config data, resolved as a lodash dot-path
+   *    (e.g. `'server.port'`, `'hosts[0].name'`).
+   * 3. `defaultValue`.
+   *
+   * Non-string config values are coerced with `String()`, so numbers and
+   * booleans come back as `'8080'` / `'true'`, arrays as comma-joined strings,
+   * and objects as `'[object Object]'`. Use {@link getSection} for objects.
+   *
+   * `defaultValue` is used only when the key is missing. An env var set to the
+   * empty string counts as defined and is returned as `''`.
+   *
+   * @param key - Env var name or lodash dot-path into the config data.
+   * @param defaultValue - Returned when the key is not found in either source.
+   * @returns The resolved value, or `defaultValue`.
+   *
+   * @example
+   * const host = config.get('server.host', 'localhost'); // string
+   */
+  get(key: string, defaultValue: string): string;
 
-  /** get() parsed as number. Returns defaultValue if NaN. */
-  getNumber(key: string, defaultValue?: number): number | undefined;
+  /**
+   * Retrieves a config value and parses it with `Number()`.
+   *
+   * Resolves the raw value with the same lookup order as {@link get}
+   * (env var first, then config data).
+   *
+   * Parsing follows `Number()` semantics, so watch for these cases:
+   * - `''` and whitespace-only strings parse to `0`, not `undefined`.
+   * - Hex, binary, octal, and exponent forms are accepted (`'0x1F'` → `31`, `'1e3'` → `1000`).
+   * - `'Infinity'` parses to `Infinity`.
+   * - Trailing units are rejected (`'10px'` → `undefined`).
+   *
+   * @param key - Env var name or lodash dot-path into the config data.
+   * @returns The parsed number, or `undefined` if the key is missing or the
+   *   value is not numeric (`NaN`).
+   *
+   * @example
+   * const timeout = config.getNumber('http.timeoutMs'); // number | undefined
+   */
+  getNumber(key: string): number | undefined;
+  /**
+   * Retrieves a config value and parses it with `Number()`, falling back to
+   * `defaultValue` when the key is missing or the value is not numeric.
+   *
+   * Resolves the raw value with the same lookup order as {@link get}
+   * (env var first, then config data).
+   *
+   * Parsing follows `Number()` semantics, so watch for these cases:
+   * - `''` and whitespace-only strings parse to `0` and do not fall back to `defaultValue`.
+   * - Hex, binary, octal, and exponent forms are accepted (`'0x1F'` → `31`, `'1e3'` → `1000`).
+   * - `'Infinity'` parses to `Infinity`.
+   * - Trailing units fall back to `defaultValue` (`'10px'` → `defaultValue`).
+   *
+   * @param key - Env var name or lodash dot-path into the config data.
+   * @param defaultValue - Returned when the key is missing or the value parses to `NaN`.
+   * @returns The parsed number, or `defaultValue`.
+   *
+   * @example
+   * const port = config.getNumber('PORT', 3000); // number
+   */
+  getNumber(key: string, defaultValue: number): number;
 
-  /** get() === 'true' */
-  getBoolean(key: string, defaultValue?: boolean): boolean | undefined;
+  /**
+   * Retrieves a config value as a boolean.
+   *
+   * Resolves the raw value with the same lookup order as {@link get}
+   * (env var first, then config data). A JSON `true` in the config file
+   * becomes `'true'` and so resolves to `true`.
+   *
+   * The match is strict: only the exact, case-sensitive string `'true'` returns
+   * `true`. Every other present value returns `false`, including `'TRUE'`,
+   * `'True'`, `'1'`, `'yes'`, `'on'`, and `''`.
+   *
+   * @param key - Env var name or lodash dot-path into the config data.
+   * @returns `true` if the value is exactly `'true'`, `false` for any other
+   *   present value, or `undefined` if the key is missing.
+   *
+   * @example
+   * const verbose = config.getBoolean('logging.verbose'); // boolean | undefined
+   */
+  getBoolean(key: string): boolean | undefined;
+  /**
+   * Retrieves a config value as a boolean, falling back to `defaultValue` when
+   * the key is missing.
+   *
+   * Resolves the raw value with the same lookup order as {@link get}
+   * (env var first, then config data). A JSON `true` in the config file
+   * becomes `'true'` and so resolves to `true`.
+   *
+   * The match is strict: only the exact, case-sensitive string `'true'` returns
+   * `true`. Every other present value returns `false`, including `'TRUE'`,
+   * `'True'`, `'1'`, `'yes'`, `'on'`, and `''`. `defaultValue` is used only when
+   * the key is missing, never for unrecognized values. For example,
+   * `getBoolean('FLAG', true)` with `FLAG=TRUE` returns `false`.
+   *
+   * @param key - Env var name or lodash dot-path into the config data.
+   * @param defaultValue - Returned only when the key is not found in either source.
+   * @returns `true` if the value is exactly `'true'`, `false` for any other
+   *   present value, or `defaultValue` if the key is missing.
+   *
+   * @example
+   * const cacheEnabled = config.getBoolean('cache.enabled', true); // boolean
+   */
+  getBoolean(key: string, defaultValue: boolean): boolean;
 
   /** Returns true if get(key) is non-empty. */
   has(key: string): boolean;
