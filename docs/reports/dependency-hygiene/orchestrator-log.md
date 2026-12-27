@@ -76,3 +76,11 @@ Surrogate one-shot task `304abb20-f3f2-44a4-a6b1-c1b67599872a` ("DH orchestrator
 2026-12-20T02:00Z run #5: cohort 2026-12-20 fanned out — 1ec4bf95-ed48-446e-90e8-0b469ebb5a80 DH js-errors
 2026-12-20T02:00Z run #5: cohort 2026-12-20 fanned out — 8561443d-2acd-4a3d-802c-6b2a11baa20f DH logger
 2026-12-20T02:00Z run #5: cohort 2026-12-20 fanned out — ea02002b-550d-444c-a99c-1dd001ceada7 DH root tooling
+2026-12-27T02:00Z run #6: cohort 2026-12-27 fanned out (1 create_tasks call, asCohort) — 8366f2f4-dfef-49b7-ace1-03ed98e47e46 DH root monitor
+2026-12-27T02:00Z run #6: cohort 2026-12-27 fanned out — 52afb76b-1e52-402d-9cad-d55453d9c8c0 DH config-manager
+2026-12-27T02:00Z run #6: cohort 2026-12-27 fanned out — 16efecfd-ceda-4848-9304-2d1ffe28c8cc DH express-client
+2026-12-27T02:00Z run #6: cohort 2026-12-27 fanned out — c8288c53-8501-4c70-8486-d6b302ca623b DH form-field
+2026-12-27T02:00Z run #6: cohort 2026-12-27 fanned out — 4ae6e32c-c325-4b9d-a83c-c8839da3ac3c DH js-date-utils
+2026-12-27T02:00Z run #6: cohort 2026-12-27 fanned out — e91dda53-cf07-484d-8d24-daae7c23e690 DH js-errors
+2026-12-27T02:00Z run #6: cohort 2026-12-27 fanned out — 6b605516-a64c-4945-a4d3-473884138b5e DH logger
+2026-12-27T02:00Z run #6: cohort 2026-12-27 fanned out — 02132d62-78f8-4f7f-8e02-9bdf7691c1a6 DH root tooling
